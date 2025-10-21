@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ngit-A2</title>
+</head>
+<body>
+<h1>WEBPAGE</h1>
+<h2>Welcome</h2>
+<h3>hello</h3>
+<div id="posts"></div>
+
+<button onclick="showPosts()">Show posts</button>
+<button onclick="showComments()">Show comments</button>
+<button onclick="showUsers()">Show Users</button>
+<script>
+const container=document.getElementById('posts');
+function showData(type) {
+let url="";
+if(type=="posts") url="https://jsonplaceholder.typicode.com/posts";
+if(type=="comments") url="https://jsonplaceholder.typicode.com/comments";
+if(type=="users") url="https://jsonplaceholder.typicode.com/users";
+    fetch(url)
+      .then(res => res.json())
+      .then(data => {
+        container.innerHTML = "";
+        for (let i = 0; i < 5; i++) {
+          const div = document.createElement('div');
+         if(type=="posts"){
+            div.textContent = data[i].title;
+         }
+         if(type=="comments"){
+            div.textContent = data[i].name;
+         }if(type=="users"){
+            div.textContent = data[i].name;
+         }
+
+  
+          container.appendChild(div);
+        }
+      });
+    }
+</script>
+</body>
+</html>
